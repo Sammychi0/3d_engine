@@ -14,8 +14,8 @@ class software_render:
         self.create_objects()
 
     def create_objects(self):
-        self.camera = Camera(self, [-5, 6, -55])
-        self.projection = Projection(self)
+        self.camera = camera(self, [-5, 6, -55])
+        self.projection = projection(self)
         self.object = self.get_object_from_file('resources/t_34_obj.obj')
         self.object.rotate_y(-math.pi / 4)
 
@@ -31,7 +31,7 @@ class software_render:
         return object_3d(self, vertex, faces)
 
     def draw(self):
-        self.screen.fill(pg.Color('darks_late_gray'))
+        self.screen.fill(pg.Color('darkslategray'))
         self.object.draw()
 
     def run(self):
